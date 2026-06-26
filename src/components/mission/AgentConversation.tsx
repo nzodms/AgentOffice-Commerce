@@ -6,56 +6,85 @@ import { AgentAvatar } from "@/components/ui/AgentAvatar";
 import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/utils";
 
+export type ConvFilter = "tous" | "decisions" | "blocages" | "preuves";
+
 const KIND_STYLE: Record<string, { bubble: string; tag?: { label: string; cls: string; icon: string } }> = {
-  normal: { bubble: "bg-white/80 border-[#e7e9f2]" },
-  coordinate: { bubble: "bg-brand-50/70 border-brand-100", tag: { label: "Coordination", cls: "text-brand-700 bg-brand-100/70", icon: "Compass" } },
-  recommend: { bubble: "bg-white/80 border-[#e7e9f2]", tag: { label: "Recommandation", cls: "text-emerald-700 bg-emerald-50", icon: "TrendingUp" } },
-  block: { bubble: "bg-amber-50/70 border-amber-200", tag: { label: "Action bloquée", cls: "text-amber-700 bg-amber-100/70", icon: "ShieldCheck" } },
-  validate: { bubble: "bg-emerald-50/60 border-emerald-200", tag: { label: "Rapport prêt", cls: "text-emerald-700 bg-emerald-100/70", icon: "CheckCircle2" } },
+  normal: { bubble: "bg-white/80 border-line" },
+  coordinate: { bubble: "bg-brand-50/60 border-brand-100", tag: { label: "Coordination", cls: "text-brand-700 bg-brand-100/70", icon: "Compass" } },
+  recommend: { bubble: "bg-white/80 border-line", tag: { label: "Recommandation", cls: "text-emerald-700 bg-emerald-50", icon: "TrendingUp" } },
+  block: { bubble: "bg-amber-50/60 border-amber-200", tag: { label: "Action bloquée", cls: "text-amber-700 bg-amber-100/70", icon: "ShieldCheck" } },
+  validate: { bubble: "bg-emerald-50/50 border-emerald-200", tag: { label: "Rapport prêt", cls: "text-emerald-700 bg-emerald-100/70", icon: "CheckCircle2" } },
 };
+
+function matchesFilter(m: AgentMessage, f: ConvFilter): boolean {
+  if (f === "tous") return true;
+  if (f === "decisions") return m.kind === "recommend" || m.kind === "validate" || m.kind === "coordinate";
+  if (f === "blocages") return m.kind === "block";
+  if (f === "preuves") return !!m.source || m.kind === "recommend";
+  return true;
+}
+
+function messageTime(startedAt: string, i: number): string {
+  const [h, mn] = startedAt.split(":").map((x) => parseInt(x, 10));
+  if (Number.isNaN(h)) return startedAt;
+  const total = h * 60 + (mn || 0) + i;
+  return `${String(Math.floor(total / 60) % 24).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+}
 
 export function AgentConversation({
   run,
   revealed,
   working,
+  filter = "tous",
+  onTransform,
 }: {
   run: MissionRun;
   revealed: number;
   working: boolean;
+  filter?: ConvFilter;
+  onTransform?: (m: AgentMessage) => void;
 }) {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const messages = run.conversation.slice(0, revealed);
+  const revealedMsgs = run.conversation.slice(0, revealed);
+  const messages = revealedMsgs.filter((m) => matchesFilter(m, filter));
   const nextAgentId = run.conversation[revealed]?.agentId;
 
-  // Défile à l'intérieur du panneau de conversation, sans bouger la page.
   useEffect(() => {
     const el = scrollRef.current;
     if (el) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
-  }, [revealed, working]);
+  }, [revealed, working, filter]);
 
   return (
-    <div ref={scrollRef} className="no-scrollbar flex max-h-[480px] flex-col gap-3.5 overflow-y-auto pr-1">
+    <div ref={scrollRef} className="no-scrollbar flex max-h-[460px] flex-col gap-3.5 overflow-y-auto pr-1">
       <AnimatePresence initial={false}>
         {messages.map((m) => (
-          <MessageRow key={m.id} message={m} />
+          <MessageRow key={m.id} message={m} time={messageTime(run.startedAt, run.conversation.indexOf(m))} onTransform={onTransform} />
         ))}
       </AnimatePresence>
 
-      {working && nextAgentId && <TypingRow agentId={nextAgentId} />}
+      {messages.length === 0 && (
+        <div className="flex flex-col items-center justify-center py-10 text-center text-ink-muted">
+          <Icon name="ListFilter" className="mb-2 h-5 w-5 text-ink-faint" />
+          <p className="text-[13px]">Aucun message dans ce filtre pour l'instant.</p>
+        </div>
+      )}
+
+      {working && filter === "tous" && nextAgentId && <TypingRow agentId={nextAgentId} />}
     </div>
   );
 }
 
-function MessageRow({ message }: { message: AgentMessage }) {
+function MessageRow({ message, time, onTransform }: { message: AgentMessage; time: string; onTransform?: (m: AgentMessage) => void }) {
   const agent = getAgent(message.agentId);
   const style = KIND_STYLE[message.kind] ?? KIND_STYLE.normal;
+  const actionable = message.kind === "block" || message.kind === "recommend";
   return (
     <motion.div
       layout
       initial={{ opacity: 0, y: 12, scale: 0.98 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ type: "spring", stiffness: 320, damping: 28 }}
-      className="flex gap-3"
+      className="group/msg flex gap-3"
     >
       <AgentAvatar agent={agent} size={34} state={message.kind === "block" ? "blocked" : "idle"} />
       <div className="min-w-0 flex-1">
@@ -73,10 +102,19 @@ function MessageRow({ message }: { message: AgentMessage }) {
               {message.source}
             </span>
           )}
+          <span className="tabular ml-auto text-[10.5px] text-ink-faint">{time}</span>
         </div>
         <div className={cn("rounded-2xl rounded-tl-md border px-3.5 py-2.5 text-[13.5px] leading-relaxed text-ink-soft", style.bubble)}>
           {message.text}
         </div>
+        {actionable && onTransform && (
+          <button
+            onClick={() => onTransform(message)}
+            className="mt-1.5 inline-flex items-center gap-1 text-[11.5px] font-medium text-brand-600 opacity-0 transition hover:text-brand-700 group-hover/msg:opacity-100"
+          >
+            <Icon name="Wand2" className="h-3 w-3" /> Transformer en action
+          </button>
+        )}
       </div>
     </motion.div>
   );
@@ -87,7 +125,7 @@ function TypingRow({ agentId }: { agentId: string }) {
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex items-center gap-3">
       <AgentAvatar agent={agent} size={34} state="active" />
-      <div className="flex items-center gap-1.5 rounded-2xl rounded-tl-md border border-[#e7e9f2] bg-white/70 px-4 py-3">
+      <div className="flex items-center gap-1.5 rounded-2xl rounded-tl-md border border-line bg-white/70 px-4 py-3">
         {[0, 1, 2].map((i) => (
           <motion.span
             key={i}

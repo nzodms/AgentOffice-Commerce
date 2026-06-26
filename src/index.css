@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --canvas: #f6f7fb;
+    --canvas: #f5f6fa;
   }
 
   html {
@@ -16,77 +16,103 @@
   body {
     @apply bg-canvas text-ink font-sans antialiased;
     font-feature-settings: "cv02", "cv03", "cv04", "ss01";
+    letter-spacing: -0.011em;
   }
 
-  /* Ambient premium background: very soft light gradients on a near-white canvas */
+  /* Fond ambiant premium : dégradés très doux sur un canevas presque blanc */
   body::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -1;
     background:
-      radial-gradient(900px 500px at 12% -8%, rgba(108, 142, 255, 0.10), transparent 60%),
-      radial-gradient(800px 520px at 100% 0%, rgba(120, 196, 255, 0.10), transparent 55%),
-      radial-gradient(700px 600px at 80% 100%, rgba(170, 150, 255, 0.07), transparent 60%),
-      linear-gradient(180deg, #f8f9fd 0%, #f4f5fa 100%);
+      radial-gradient(920px 520px at 10% -10%, rgba(108, 142, 255, 0.10), transparent 60%),
+      radial-gradient(820px 540px at 100% -4%, rgba(120, 196, 255, 0.09), transparent 55%),
+      radial-gradient(760px 620px at 84% 104%, rgba(168, 150, 255, 0.07), transparent 60%),
+      linear-gradient(180deg, #f7f8fc 0%, #f3f4f9 100%);
   }
+
+  h1, h2, h3, h4 { letter-spacing: -0.02em; }
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: rgba(120, 126, 148, 0.28) transparent;
+    scrollbar-color: rgba(120, 126, 148, 0.26) transparent;
   }
-  *::-webkit-scrollbar {
-    width: 9px;
-    height: 9px;
-  }
+  *::-webkit-scrollbar { width: 9px; height: 9px; }
   *::-webkit-scrollbar-thumb {
-    background: rgba(120, 126, 148, 0.26);
+    background: rgba(120, 126, 148, 0.24);
     border-radius: 999px;
     border: 2px solid transparent;
     background-clip: content-box;
   }
   *::-webkit-scrollbar-thumb:hover {
-    background: rgba(120, 126, 148, 0.42);
+    background: rgba(120, 126, 148, 0.4);
     background-clip: content-box;
   }
 }
 
 @layer components {
-  /* The signature translucent panel */
+  /* ── Système de surfaces (hiérarchie claire) ─────────────────────────────── */
+
+  /* Carte primaire : présence nette, bord subtil, ombre douce */
+  .panel {
+    @apply bg-white/80 border border-line shadow-panel;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.45));
+  }
+
+  /* Carte secondaire : plus discrète, pour le contenu de support */
+  .surface {
+    @apply bg-white/60 border border-line-soft shadow-glass-sm;
+  }
+
+  /* Verre translucide : éléments flottants (topbar, palette, drawers, toasts) */
   .glass {
-    @apply bg-white/70 backdrop-blur-xl border border-white/60 shadow-glass;
-    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.32));
+    @apply bg-white/75 backdrop-blur-xl border border-white/60 shadow-glass;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.34));
   }
   .glass-strong {
-    @apply bg-white/85 backdrop-blur-2xl border border-white/70 shadow-glass-lg;
+    @apply bg-white/90 backdrop-blur-2xl border border-white/70 shadow-glass-lg;
   }
+
   .glass-hover {
-    @apply transition-all duration-300;
+    @apply transition-all duration-300 ease-premium;
   }
   .glass-hover:hover {
-    @apply shadow-glass-lg -translate-y-px border-white/80;
+    @apply -translate-y-px border-line-strong;
+    box-shadow: 0 1px 2px rgba(16, 20, 40, 0.05), 0 18px 44px -22px rgba(16, 20, 40, 0.22);
   }
 
-  .hairline {
-    @apply border-[#e7e9f2];
-  }
+  .hairline { @apply border-line; }
 
-  /* shimmering surface used on "in progress" cards */
+  /* Surface scintillante pour les cartes « en cours » */
   .shimmer {
     background: linear-gradient(
       100deg,
       rgba(255, 255, 255, 0) 30%,
-      rgba(255, 255, 255, 0.65) 50%,
+      rgba(255, 255, 255, 0.6) 50%,
       rgba(255, 255, 255, 0) 70%
     );
     background-size: 200% 100%;
     @apply animate-shimmer;
   }
 
+  /* Skeleton premium */
+  .skeleton {
+    @apply relative overflow-hidden rounded-lg bg-slate-200/50;
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.7) 50%, transparent 80%);
+    background-size: 200% 100%;
+    @apply animate-shimmer;
+  }
+
   .grid-faint {
     background-image:
-      linear-gradient(rgba(40, 50, 90, 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(40, 50, 90, 0.04) 1px, transparent 1px);
+      linear-gradient(rgba(40, 50, 90, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(40, 50, 90, 0.035) 1px, transparent 1px);
     background-size: 26px 26px;
   }
 
@@ -94,21 +120,23 @@
     @apply bg-clip-text text-transparent;
     background-image: linear-gradient(120deg, #2a44d8, #5a7bff 60%, #4aa3ff);
   }
+
+  /* Touche clavier */
+  .kbd {
+    @apply inline-flex h-5 min-w-5 items-center justify-center rounded-md border border-line bg-white px-1.5 text-[11px] font-medium text-ink-faint shadow-glass-sm;
+  }
 }
 
 @layer utilities {
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-  .tabular {
-    font-variant-numeric: tabular-nums;
-  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .tabular { font-variant-numeric: tabular-nums; }
   .mask-fade-r {
     -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent);
     mask-image: linear-gradient(90deg, #000 80%, transparent);
+  }
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent);
+    mask-image: linear-gradient(180deg, #000 82%, transparent);
   }
 }

@@ -440,7 +440,7 @@ export const WHATSAPP_DRAFTS: WhatsAppDraft[] = [
 ];
 
 // ── Centre de validation : actions préparées (approvals / action_drafts) ──────
-export const APPROVALS: ApprovalAction[] = [
+const BASE_APPROVALS: ApprovalAction[] = [
   {
     id: "a-001",
     title: "Envoyer 8 messages fournisseurs",
@@ -598,6 +598,137 @@ export const APPROVALS: ApprovalAction[] = [
   },
 ];
 
+// Détails enrichis (drawer action) : description, éléments, simulation, logs
+const APPROVAL_DETAILS: Record<string, Partial<ApprovalAction>> = {
+  "a-001": {
+    description: "8 messages fournisseurs prêts à envoyer pour les commandes payées non traitées. Chaque message contient produit, variante, quantité, image Shopify et référence interne.",
+    elements: [
+      { label: "#1058 · Lampe Chevet Moderne", detail: "Chen · Blanc chaud", emoji: "🪵", gradient: ["#f4d9a8", "#caa15f"] },
+      { label: "#1059 · Plafonnier ventilateur", detail: "Chen · Noir 52 cm", emoji: "🌀", gradient: ["#2b2f3a", "#11131a"] },
+      { label: "#1063 · Lampe de table lin", detail: "Lisa · Beige ×2", emoji: "▢", gradient: ["#efe6d2", "#cbb892"] },
+      { label: "#1064 · Applique murale arc", detail: "Chen · Noir mat", emoji: "◐", gradient: ["#33373f", "#191b20"] },
+    ],
+    simulation: {
+      willChange: [
+        { label: "Messages fournisseurs envoyés", value: "8" },
+        { label: "Lignes Google Sheets mises à jour", value: "8" },
+      ],
+      wontChange: ["Prix produits", "Stock", "Fiches produits", "Images principales", "Thème"],
+      globalRisk: "moyen",
+      rollbackAvailable: false,
+      impact: "8 fournisseurs contactés pour confirmation prix, délai et disponibilité.",
+    },
+    logs: [
+      { time: "09:12", agentId: "commandes", text: "Lecture de 12 commandes payées non traitées", kind: "read" },
+      { time: "09:14", agentId: "sheets", text: "Croisement avec 27 lignes fournisseurs", kind: "read" },
+      { time: "09:16", agentId: "anti-betise", text: "Vérification correspondance produit / variante", kind: "check" },
+      { time: "09:16", agentId: "anti-betise", text: "2 commandes écartées : variante incertaine", kind: "block" },
+      { time: "09:18", agentId: "whatsapp", text: "Rédaction de 8 messages avec images Shopify", kind: "prepare" },
+    ],
+  },
+  "a-002": {
+    description: "Réécriture des meta descriptions manquantes sur 12 produits, dans le ton premium de la marque, sous 160 caractères, avec rollback pour chaque fiche.",
+    elements: [
+      { label: "Lampe Chevet Moderne", detail: "Meta description manquante", emoji: "🪵", gradient: ["#f4d9a8", "#caa15f"] },
+      { label: "Plafonnier LED rond", detail: "Meta description manquante", emoji: "◎", gradient: ["#f3f5f9", "#cfd6e4"] },
+      { label: "Lampe champignon", detail: "Meta description manquante", emoji: "🍄", gradient: ["#f1e7dc", "#d8b48f"] },
+      { label: "Lampe de table lin", detail: "Meta description manquante", emoji: "▢", gradient: ["#efe6d2", "#cbb892"] },
+    ],
+    simulation: {
+      willChange: [
+        { label: "Meta descriptions remplacées", value: "12" },
+        { label: "Rollbacks créés", value: "12" },
+      ],
+      wontChange: ["Prix", "Stock", "Images principales", "Collections", "Thème", "Fiches déjà validées"],
+      globalRisk: "moyen",
+      rollbackAvailable: true,
+      impact: "+12 à +18 % d'impressions estimées sur la longue traîne SEO.",
+    },
+    logs: [
+      { time: "10:02", agentId: "shopify", text: "Lecture de la collection (32 produits)", kind: "read" },
+      { time: "10:04", agentId: "seo", text: "Détection de 14 fiches au SEO faible", kind: "check" },
+      { time: "10:06", agentId: "anti-betise", text: "4 produits protégés (déjà validés / incertains)", kind: "block" },
+      { time: "10:08", agentId: "seo", text: "Rédaction de 12 meta descriptions", kind: "prepare" },
+      { time: "10:09", agentId: "seo", text: "Rollback sauvegardé pour 12 produits", kind: "rollback" },
+    ],
+  },
+  "a-003": {
+    description: "Correction de 4 images de variantes dont le visuel ne correspond pas clairement à l'option commandée. Bloquée en attente de contrôle manuel.",
+    elements: [
+      { label: "Lampe chevet métal", detail: "Variante Noir mat / brillant ambiguë", emoji: "🛏", gradient: ["#3a3f4b", "#1c1f27"] },
+      { label: "Suspension rotin naturel", detail: "Image ≠ variante par défaut", emoji: "🧺", gradient: ["#e7cfa3", "#bd9560"] },
+    ],
+    simulation: {
+      willChange: [{ label: "Images de variantes corrigées", value: "4" }],
+      wontChange: ["Image principale", "Prix", "Stock", "Titre"],
+      globalRisk: "eleve",
+      rollbackAvailable: true,
+      impact: "Action bloquée : vérification humaine requise avant toute modification d'image.",
+    },
+    logs: [
+      { time: "11:20", agentId: "images", text: "Analyse des images de 12 variantes", kind: "read" },
+      { time: "11:22", agentId: "images", text: "4 incohérences image / variante détectées", kind: "check" },
+      { time: "11:23", agentId: "anti-betise", text: "Action bloquée : correspondance incertaine", kind: "block" },
+    ],
+  },
+  "a-004": {
+    description: "Report de 6 commandes prêtes dans le fichier fournisseurs Google Sheets (produit, SKU, fournisseur, prix, délai, statut).",
+    elements: [
+      { label: "6 lignes", detail: "Statut commande mis à jour", emoji: "📄", gradient: ["#dcfce7", "#86efac"] },
+    ],
+    simulation: {
+      willChange: [{ label: "Lignes Google Sheets mises à jour", value: "6" }],
+      wontChange: ["Lignes existantes supprimées", "Prix fournisseurs", "Contacts"],
+      globalRisk: "faible",
+      rollbackAvailable: true,
+      impact: "Suivi des commandes synchronisé dans le fichier fournisseurs.",
+    },
+    logs: [
+      { time: "09:18", agentId: "sheets", text: "Préparation de 6 écritures de statut", kind: "prepare" },
+      { time: "09:19", agentId: "anti-betise", text: "Aucune suppression de ligne — validé", kind: "check" },
+    ],
+  },
+  "a-005": {
+    description: "Réactivation de la variante par défaut de 7 produits dont l'option par défaut est en rupture, en basculant sur une variante disponible.",
+    elements: [
+      { label: "Suspension rotin naturel", detail: "Variante par défaut en rupture", emoji: "🧺", gradient: ["#e7cfa3", "#bd9560"] },
+      { label: "+6 produits", detail: "Variante par défaut indisponible", emoji: "📦", gradient: ["#e9edf6", "#cfd6e6"] },
+    ],
+    simulation: {
+      willChange: [{ label: "Variantes par défaut réactivées", value: "7" }],
+      wontChange: ["Prix", "Images", "Variantes en rupture (masquées)"],
+      globalRisk: "moyen",
+      rollbackAvailable: true,
+      impact: "Réduit le taux de pages produit affichant « indisponible » par défaut.",
+    },
+    logs: [
+      { time: "11:32", agentId: "variantes", text: "7 variantes par défaut en rupture détectées", kind: "check" },
+      { time: "11:34", agentId: "anti-betise", text: "Au moins une variante dispo par produit — validé", kind: "check" },
+      { time: "11:35", agentId: "variantes", text: "Rollback préparé pour 7 produits", kind: "rollback" },
+    ],
+  },
+  "a-006": {
+    description: "Correction des délais affichés sur la page Livraison pour les aligner sur les délais réels fournisseurs et réduire le risque de litige.",
+    elements: [{ label: "Page Livraison", detail: "Délais 3-5 j → 8-15 j", emoji: "🚚", gradient: ["#e0f2fe", "#7dd3fc"] }],
+    simulation: {
+      willChange: [{ label: "Page Livraison modifiée", value: "1" }],
+      wontChange: ["Prix", "Produits", "Autres pages", "Thème"],
+      globalRisk: "faible",
+      rollbackAvailable: true,
+      impact: "Réassurance client renforcée, moins de réclamations sur les délais.",
+    },
+    logs: [
+      { time: "11:34", agentId: "pages", text: "Détection délais incohérents (3-5 j vs 8-15 j)", kind: "check" },
+      { time: "11:35", agentId: "anti-betise", text: "Aucune modification de prix — validé", kind: "check" },
+    ],
+  },
+};
+
+export const APPROVALS: ApprovalAction[] = BASE_APPROVALS.map((a) => ({
+  ...a,
+  ...APPROVAL_DETAILS[a.id],
+}));
+
 // ── Historique & rollback ────────────────────────────────────────────────────
 export const HISTORY: HistoryEntry[] = [
   { id: "h-001", date: "Aujourd'hui 09:20", missionTitle: "Optimisation SEO produits", agentId: "seo", verifiedById: "anti-betise", action: "12 meta descriptions modifiées", itemsCount: 12, validatedBy: "Enzo", snapshotAvailable: true, status: "applique" },
@@ -621,14 +752,40 @@ export const ACTIVITY: ActivityEntry[] = [
 // ── Score boutique ───────────────────────────────────────────────────────────
 export const SHOP_SCORE: ShopScore = {
   overall: 78,
+  trend: 4,
   label: "Boutique sous contrôle",
+  lastScan: "09:22",
   subscores: [
-    { key: "commandes", label: "Commandes", score: 84, explanation: "12 commandes à traiter, 2 en attente de vérification de variante." },
-    { key: "catalogue", label: "Catalogue", score: 72, explanation: "4 variantes ambiguës et 7 variantes par défaut en rupture détectées." },
-    { key: "seo", label: "SEO", score: 66, explanation: "Meta descriptions manquantes sur 19 produits et 7 titres trop génériques." },
-    { key: "sav", label: "SAV", score: 81, explanation: "3 clients attendent une réponse depuis plus de 24 h." },
-    { key: "fournisseurs", label: "Fournisseurs", score: 74, explanation: "1 fournisseur sous le seuil de fiabilité et 1 hausse de prix de 18 % détectée." },
-    { key: "conversion", label: "Conversion", score: 69, explanation: "Page livraison incohérente et réassurance faible sur 5 fiches best-sellers." },
+    {
+      key: "commandes", label: "Commandes", score: 84, trend: 2, icon: "ShoppingCart", agentId: "commandes",
+      explanation: "12 commandes à traiter, 2 en attente de vérification de variante.",
+      factors: ["2 commandes bloquées (variante incertaine)", "1 commande sans tracking", "1 commande en retard"],
+    },
+    {
+      key: "catalogue", label: "Catalogue", score: 72, trend: -1, icon: "Package", agentId: "produits",
+      explanation: "4 variantes ambiguës et 7 variantes par défaut en rupture détectées.",
+      factors: ["7 variantes par défaut en rupture", "4 variantes ambiguës", "3 best-sellers indisponibles"],
+    },
+    {
+      key: "seo", label: "SEO", score: 66, trend: 5, icon: "Search", agentId: "seo",
+      explanation: "Meta descriptions manquantes sur 19 produits et 7 titres trop génériques.",
+      factors: ["19 meta descriptions manquantes", "7 titres trop génériques", "9 alt images vides"],
+    },
+    {
+      key: "sav", label: "SAV", score: 81, trend: 1, icon: "LifeBuoy", agentId: "sav",
+      explanation: "3 clients attendent une réponse depuis plus de 24 h.",
+      factors: ["3 clients en attente > 24 h", "1 litige potentiel (remboursement)"],
+    },
+    {
+      key: "fournisseurs", label: "Fournisseurs", score: 74, trend: 3, icon: "Boxes", agentId: "fournisseurs",
+      explanation: "1 fournisseur sous le seuil de fiabilité et 1 hausse de prix de 18 % détectée.",
+      factors: ["Alibaba Agent sous le seuil (72/100)", "Hausse de prix de 18 % sur 1 référence"],
+    },
+    {
+      key: "conversion", label: "Conversion", score: 69, trend: -2, icon: "MousePointerClick", agentId: "conversion",
+      explanation: "Page livraison incohérente et réassurance faible sur 5 fiches best-sellers.",
+      factors: ["Page livraison incohérente (délais)", "Réassurance faible sur 5 best-sellers", "Variantes par défaut en rupture"],
+    },
   ],
 };
 

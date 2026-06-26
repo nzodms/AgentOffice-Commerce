@@ -29,6 +29,18 @@ C'est un **bureau IA** : vous lancez une mission depuis le Dashboard, et une **�
 - **Missions** — missions immédiates + missions planifiées + **War Room**.
 - **Connecteurs** — Shopify, Google Sheets (mapping de colonnes), WhatsApp (brouillons V1), modèles IA.
 
+## 🆕 V2 — finition premium & fonctionnalité réelle
+
+- **Command Palette (⌘K)** — façon Raycast : lancer une mission, chercher une action, un agent, une commande Shopify ou un produit, naviguer partout, au clavier.
+- **Mission vivante & multi-états** — l'animation passe par *En cours → Vérification (halo Anti-Bêtise orange) → Bloqué → Actions prêtes*, avec paquets de données qui circulent vers les sources, sources bloquées en orange, et une carte mission qui évolue en direct (jamais 100 % tant que la mission tourne).
+- **Drawer détail action** — simulation (ce qui change / ne change pas), preuves, éléments concernés, avant/après, **journal des outils (logs)**, et boutons valider / valider la sélection / demander révision / refuser (avec raison).
+- **Side panel agent** — clic sur un agent : statut, accès utilisés, dernières actions, décisions, blocages, messages générés, interdictions V1.
+- **Panneau de mission** — objectif, agents mobilisés, données consultées, actions en préparation, risques, prochaine étape.
+- **Boutons réellement interactifs** — chaque action change un statut, déclenche un toast premium et met à jour l'activité récente (validation, refus, révision « en cours », rollback, pause, arrêt).
+- **Rollback ultra rassurant** — timeline, filtres par type / agent, comparatif avant/après, confirmation et simulation de restauration.
+- **Missions planifiées** — vraie modale de création (instruction, fréquence, heure, agents, autonomie, validation requise) ; en V1 elles préparent, elles n'appliquent rien.
+- **Système de surfaces hiérarchisé** — cartes primaires (`panel`), secondaires (`surface`) et verre translucide (`glass`) pour les éléments flottants ; ombres douces, typographie renforcée, micro-interactions.
+
 ## 🧱 Stack
 
 - **Vite** + **React 18** + **TypeScript** (strict)

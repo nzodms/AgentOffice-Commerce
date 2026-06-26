@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { Sidebar } from "./Sidebar";
 import { Topbar } from "./Topbar";
 import { Toaster } from "@/components/ui/Toaster";
-import { LaunchDialog } from "@/components/mission/LaunchDialog";
+import { CommandPalette } from "@/components/command/CommandPalette";
 import { useAppStore } from "@/store/useAppStore";
 
 // Fait avancer la mission active à intervalle régulier (animation infinie + révélation).
@@ -20,40 +20,41 @@ function useMissionTicker() {
 }
 
 export function AppLayout() {
-  const [launchOpen, setLaunchOpen] = useState(false);
   const location = useLocation();
+  const setCommandOpen = useAppStore((s) => s.setCommandOpen);
   useMissionTicker();
 
-  // Raccourci ⌘K / Ctrl+K pour ouvrir le lanceur.
+  // Raccourci ⌘K / Ctrl+K pour ouvrir la command palette.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setLaunchOpen(true);
+        setCommandOpen(true);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [setCommandOpen]);
 
   // Remonte en haut à chaque changement de page.
   useEffect(() => {
-    const main = document.getElementById("app-scroll");
-    main?.scrollTo({ top: 0 });
+    document.getElementById("app-scroll")?.scrollTo({ top: 0 });
   }, [location.pathname]);
+
+  const openCommand = () => setCommandOpen(true);
 
   return (
     <div className="flex min-h-screen">
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
-        <Topbar onLaunch={() => setLaunchOpen(true)} />
+        <Topbar onLaunch={openCommand} />
         <main id="app-scroll" className="flex-1 overflow-y-auto">
-          <div className="mx-auto w-full max-w-[1180px] px-4 py-6 md:px-8 md:py-8">
-            <Outlet context={{ openLaunch: () => setLaunchOpen(true) }} />
+          <div className="mx-auto w-full max-w-[1200px] px-4 py-6 md:px-8 md:py-8">
+            <Outlet context={{ openLaunch: openCommand }} />
           </div>
         </main>
       </div>
-      <LaunchDialog open={launchOpen} onClose={() => setLaunchOpen(false)} />
+      <CommandPalette />
       <Toaster />
     </div>
   );

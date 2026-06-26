@@ -53,12 +53,18 @@ export interface SubScore {
   key: string;
   label: string;
   score: number;
+  trend: number; // évolution depuis hier
+  icon: string;
   explanation: string;
+  factors: string[]; // ce qui fait baisser le score
+  agentId: string; // agent en charge de cette dimension
 }
 
 export interface ShopScore {
   overall: number;
+  trend: number;
   label: string;
+  lastScan: string;
   subscores: SubScore[];
 }
 
@@ -209,6 +215,31 @@ export interface BeforeAfter {
   seoImpact: string;
 }
 
+// Journal d'outils (tool_calls) attaché à une action
+export interface ActionLog {
+  time: string;
+  agentId: string;
+  text: string;
+  kind: "read" | "prepare" | "check" | "block" | "rollback";
+}
+
+// Élément concerné par une action (produit, commande, ligne…)
+export interface ActionElement {
+  label: string;
+  detail: string;
+  emoji?: string;
+  gradient?: [string, string];
+}
+
+// Détail de simulation propre à une action (ce qui change / ne change pas)
+export interface ActionSimulation {
+  willChange: { label: string; value: string }[];
+  wontChange: string[];
+  globalRisk: Risk;
+  rollbackAvailable: boolean;
+  impact?: string;
+}
+
 export interface ApprovalAction {
   id: string;
   title: string;
@@ -225,6 +256,10 @@ export interface ApprovalAction {
   proofs: string[];
   beforeAfter?: BeforeAfter[];
   blockedReason?: string;
+  description?: string;
+  elements?: ActionElement[];
+  simulation?: ActionSimulation;
+  logs?: ActionLog[];
 }
 
 // ── Historique & rollback ────────────────────────────────────────────────────
@@ -345,6 +380,11 @@ export interface ScheduledMission {
   enabled: boolean;
   nextRun: string;
   lastResult?: string;
+  time?: string;
+  agentIds?: string[];
+  autonomy?: number;
+  requireValidation?: boolean;
+  notify?: boolean;
 }
 
 export type MissionStatus =
