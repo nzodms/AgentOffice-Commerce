@@ -5,8 +5,10 @@ import { Icon } from "@/components/ui/Icon";
 import { ProductThumb } from "@/components/ui/ProductThumb";
 import { RiskBadge, RollbackBadge, AntiBetiseTag, AntiBetiseBanner, ConfidenceMeter } from "@/components/ui/primitives";
 import { getAgent } from "@/lib/agents";
+import { antiBetiseGate } from "@/lib/agents/router";
 import { useAppStore } from "@/store/useAppStore";
 import { cn, accent, ACTION_STATUS } from "@/lib/utils";
+import type { ApprovalAction } from "@/lib/types";
 
 const SOURCE_META: Record<string, { label: string; icon: string }> = {
   shopify: { label: "Shopify", icon: "Store" },
@@ -106,6 +108,9 @@ export function ActionDrawer({ actionId, onClose }: { actionId: string | null; o
           </div>
 
           {blocked && action.blockedReason && <div className="mb-5"><AntiBetiseBanner variant="blocked" message={action.blockedReason} /></div>}
+
+          {/* Contrôles Anti-Bêtise (gate déterministe, seuils mémoire boutique) */}
+          <GateSection action={action} />
 
           {/* Simulation */}
           {action.simulation && (
@@ -315,5 +320,42 @@ function ActionFooter({
       <Button variant="secondary" size="sm" icon="RefreshCw" onClick={onRevision}>Demander révision</Button>
       <Button variant="ghost" size="sm" icon="X" onClick={() => setRefuseOpen(true)}>Refuser</Button>
     </div>
+  );
+}
+
+// ── Contrôles Anti-Bêtise : le gate déterministe appliqué à l'action ─────────
+function GateSection({ action }: { action: ApprovalAction }) {
+  const gate = antiBetiseGate(action);
+  const banner =
+    gate.decision === "authorized"
+      ? { variant: "authorized" as const, message: `Action autorisée : ${gate.reason}` }
+      : gate.decision === "blocked"
+        ? { variant: "blocked" as const, message: gate.reason }
+        : { variant: "review" as const, message: gate.reason };
+
+  return (
+    <DrawerSection title="Contrôles Anti-Bêtise" icon="ShieldCheck">
+      <div className="overflow-hidden rounded-2xl border border-line bg-white/50">
+        {gate.checks.map((c, i) => (
+          <div key={i} className={cn("flex items-start gap-2.5 px-3.5 py-2.5", i > 0 && "border-t border-line-soft")}>
+            <span
+              className={cn(
+                "mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full",
+                c.passed ? "bg-emerald-100 text-emerald-600" : "bg-amber-100 text-amber-600",
+              )}
+            >
+              <Icon name={c.passed ? "Check" : "Lock"} className="h-3 w-3" strokeWidth={2.8} />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-[12.5px] font-medium text-ink">{c.rule}</p>
+              <p className={cn("text-[11.5px]", c.passed ? "text-ink-muted" : "text-amber-700")}>{c.detail}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="mt-2.5">
+        <AntiBetiseBanner variant={banner.variant} message={banner.message} />
+      </div>
+    </DrawerSection>
   );
 }

@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { AgentAvatar } from "@/components/ui/AgentAvatar";
 import { AntiBetiseBanner } from "@/components/ui/primitives";
-import { agentsDone, type MissionVisual } from "@/store/useAppStore";
+import { agentsDone, useAppStore, type MissionVisual } from "@/store/useAppStore";
 import { cn } from "@/lib/utils";
 
 export function MissionPanel({
@@ -23,6 +23,7 @@ export function MissionPanel({
   onClose: () => void;
 }) {
   const navigate = useNavigate();
+  const plan = useAppStore((s) => s.plan);
   const done = agentsDone(run, progress);
   const n = run.workStates.length;
   const blocks = run.conversation.filter((m) => m.kind === "block");
@@ -53,6 +54,26 @@ export function MissionPanel({
           Préparer des actions sûres et vérifiées, sans rien appliquer sans votre validation.
         </div>
       </DrawerSection>
+
+      {plan && (
+        <DrawerSection title="Plan du Chef de Room" icon="ListChecks">
+          <div className="flex flex-col gap-1.5">
+            {plan.steps.map((s, i) => (
+              <div key={i} className="flex items-start gap-2.5 rounded-xl border border-line bg-white/50 px-3 py-2">
+                <span className="tabular mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-md bg-brand-50 text-[10.5px] font-semibold text-brand-600">
+                  {i + 1}
+                </span>
+                <p className="text-[12.5px] leading-snug text-ink-soft">{s}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {plan.expectedActions.map((a) => (
+              <span key={a} className="rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[10.5px] text-ink-muted">{a}</span>
+            ))}
+          </div>
+        </DrawerSection>
+      )}
 
       <DrawerSection title={`Agents mobilisés · ${n}`} icon="Users">
         <div className="flex flex-col gap-1.5">

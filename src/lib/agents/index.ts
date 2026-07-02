@@ -1,4 +1,4 @@
-import type { Agent } from "./types";
+import type { Agent } from "../types";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Votre équipe IA — 20 agents spécialisés, accès limités et règles de sécurité.

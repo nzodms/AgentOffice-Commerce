@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeader, AntiBetiseBanner, AntiBetiseTag, SegmentedControl } from "@/components/ui/primitives";
 import { AgentOrbit } from "@/components/mission/AgentOrbit";
+import { MissionPipeline } from "@/components/mission/MissionPipeline";
 import { AgentWorkGrid } from "@/components/mission/AgentWorkGrid";
 import { AgentConversation, type ConvFilter } from "@/components/mission/AgentConversation";
 import { AgentPanel } from "@/components/mission/AgentPanel";
@@ -29,6 +30,7 @@ export function Workspace() {
   const navigate = useNavigate();
   const openLaunch = useLaunch();
   const run = useAppStore((s) => s.run);
+  const plan = useAppStore((s) => s.plan);
   const phase = useAppStore((s) => s.phase);
   const progress = useAppStore((s) => s.progress);
   const revealed = useAppStore((s) => s.revealed);
@@ -95,6 +97,11 @@ export function Workspace() {
             <Button variant="ghost" icon="Square" onClick={() => setStopConfirm(true)} aria-label="Arrêter" />
           </div>
         </div>
+      </GlassCard>
+
+      {/* Pipeline de mission */}
+      <GlassCard variant="surface" className="px-4 py-3.5">
+        <MissionPipeline progress={progress} visual={visual} plan={plan} />
       </GlassCard>
 
       {/* Animation principale */}

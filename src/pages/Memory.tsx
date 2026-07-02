@@ -10,6 +10,7 @@ import {
   MEMORY_SECTIONS,
   AUTONOMY_LEVELS,
   CURRENT_AUTONOMY,
+  SHOP_MEMORY,
 } from "@/lib/memory";
 import { cn, accent } from "@/lib/utils";
 import type { AgentAccent } from "@/lib/types";
@@ -278,6 +279,34 @@ export function Memory() {
               Aucune action sensible n'est appliquée sans votre accord.
             </p>
           </div>
+        </GlassCard>
+      </motion.div>
+
+      {/* Mémoire machine — réellement consommée par les agents */}
+      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease }}>
+        <GlassCard variant="surface" className="p-5">
+          <SectionHeader
+            icon="BrainCircuit"
+            title="Mémoire machine"
+            subtitle="La version structurée de ces règles, lue par le Skill Engine, les quality checks et l'Agent Anti-Bêtise à chaque mission."
+            className="mb-3"
+          />
+          <div className="mb-3 flex flex-wrap gap-1.5">
+            <Pill className="bg-brand-50 text-brand-700 ring-1 ring-brand-100">Marge min. {SHOP_MEMORY.minimumMargin} %</Pill>
+            <Pill className="bg-brand-50 text-brand-700 ring-1 ring-brand-100">Confiance min. {SHOP_MEMORY.minimumConfidenceForAction}/100</Pill>
+            <Pill className="bg-amber-50 text-amber-700 ring-1 ring-amber-100">Hausse fournisseur max. {SHOP_MEMORY.supplierRules.blockIfPriceIncreaseAbovePercent} %</Pill>
+            <Pill className="bg-amber-50 text-amber-700 ring-1 ring-amber-100">Fiabilité min. {SHOP_MEMORY.supplierRules.blockIfSupplierReliabilityBelow}/100</Pill>
+            <Pill className="bg-slate-100 text-ink-soft">{SHOP_MEMORY.lockedProducts.length} produits verrouillés</Pill>
+            <Pill className="bg-slate-100 text-ink-soft">{SHOP_MEMORY.forbiddenActionsV1.length} actions interdites V1</Pill>
+          </div>
+          <details className="group">
+            <summary className="flex cursor-pointer items-center gap-1 text-[12px] font-medium text-brand-600 hover:text-brand-700">
+              <Icon name="ChevronRight" className="h-3.5 w-3.5 transition-transform group-open:rotate-90" /> Voir le JSON complet
+            </summary>
+            <pre className="mt-3 overflow-x-auto rounded-xl bg-slate-50 p-3.5 font-mono text-[11px] leading-relaxed text-ink-soft ring-1 ring-line">
+{JSON.stringify(SHOP_MEMORY, null, 2)}
+            </pre>
+          </details>
         </GlassCard>
       </motion.div>
     </div>

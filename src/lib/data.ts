@@ -270,7 +270,7 @@ export const SUPPLIERS: Supplier[] = [
     name: "Chen",
     country: "CN — Guangzhou",
     whatsapp: "+86 138 0011 2233",
-    reliability: 91,
+    reliability: 92,
     avgDelay: "8-12 j",
     notes: "Fournisseur préféré. Bon rapport prix / fiabilité sur le métal et le bois.",
   },
@@ -279,7 +279,7 @@ export const SUPPLIERS: Supplier[] = [
     name: "Lisa",
     country: "CN — Foshan",
     whatsapp: "+86 139 0044 5566",
-    reliability: 88,
+    reliability: 87,
     avgDelay: "6-10 j",
     notes: "Délais courts, prix légèrement supérieurs. Très fiable sur le verre.",
   },
@@ -290,7 +290,7 @@ export const SUPPLIERS: Supplier[] = [
     whatsapp: "+86 137 0077 8899",
     reliability: 84,
     avgDelay: "12-15 j",
-    notes: "Spécialiste lustres et grandes pièces. Délais plus longs.",
+    notes: "Spécialiste lustres et grandes pièces. Délais plus longs. Hausse de prix récente (+18 %) sur les lustres — moins recommandé tant que non négociée.",
   },
   {
     id: "s-supplier-pro",
@@ -316,21 +316,21 @@ export const SUPPLIERS_BY_NAME = Object.fromEntries(SUPPLIERS.map((s) => [s.name
 
 // ── Google Sheets fournisseurs (fichier connecté) ────────────────────────────
 export const SUPPLIER_ROWS: SupplierRow[] = [
-  { productName: "Lampe Chevet Moderne", sku: "LUM-CHV-001", supplier: "Chen", price: 18.4, delay: "8-12 j", whatsapp: "+86 138 0011 2233", reliability: 91, status: "Disponible" },
-  { productName: "Lampe Chevet Moderne", sku: "LUM-CHV-001", supplier: "Lisa", price: 19.6, delay: "6-10 j", whatsapp: "+86 139 0044 5566", reliability: 88, status: "Disponible" },
-  { productName: "Plafonnier ventilateur noir", sku: "LUM-PLF-052", supplier: "Chen", price: 41.8, delay: "12-15 j", whatsapp: "+86 138 0011 2233", reliability: 91, status: "Disponible" },
-  { productName: "Plafonnier ventilateur noir", sku: "LUM-PLF-052", supplier: "Lisa", price: 44.2, delay: "8-12 j", whatsapp: "+86 139 0044 5566", reliability: 88, status: "Disponible" },
-  { productName: "Suspension verre ambré", sku: "LUM-SUS-014", supplier: "Lisa", price: 27.1, delay: "6-10 j", whatsapp: "+86 139 0044 5566", reliability: 88, status: "Disponible" },
+  { productName: "Lampe Chevet Moderne", sku: "LUM-CHV-001", supplier: "Chen", price: 18.4, delay: "8-12 j", whatsapp: "+86 138 0011 2233", reliability: 92, status: "Disponible" },
+  { productName: "Lampe Chevet Moderne", sku: "LUM-CHV-001", supplier: "Lisa", price: 19.6, delay: "6-10 j", whatsapp: "+86 139 0044 5566", reliability: 87, status: "Disponible" },
+  { productName: "Plafonnier ventilateur noir", sku: "LUM-PLF-052", supplier: "Chen", price: 41.8, delay: "12-15 j", whatsapp: "+86 138 0011 2233", reliability: 92, status: "Disponible" },
+  { productName: "Plafonnier ventilateur noir", sku: "LUM-PLF-052", supplier: "Lisa", price: 44.2, delay: "8-12 j", whatsapp: "+86 139 0044 5566", reliability: 87, status: "Disponible" },
+  { productName: "Suspension verre ambré", sku: "LUM-SUS-014", supplier: "Lisa", price: 27.1, delay: "6-10 j", whatsapp: "+86 139 0044 5566", reliability: 87, status: "Disponible" },
   { productName: "Suspension verre ambré", sku: "LUM-SUS-014", supplier: "Wang", price: 25.9, delay: "12-15 j", whatsapp: "+86 137 0077 8899", reliability: 84, status: "Stock faible" },
   { productName: "Lustre laiton 6 branches", sku: "LUM-LST-006", supplier: "Wang", price: 78.0, delay: "12-15 j", whatsapp: "+86 137 0077 8899", reliability: 84, status: "Disponible" },
-  { productName: "Lampe de table lin", sku: "LUM-TBL-003", supplier: "Lisa", price: 21.5, delay: "8-12 j", whatsapp: "+86 139 0044 5566", reliability: 88, status: "Disponible" },
-  { productName: "Applique murale arc", sku: "LUM-APP-009", supplier: "Chen", price: 24.0, delay: "8-12 j", whatsapp: "+86 138 0011 2233", reliability: 91, status: "Disponible" },
+  { productName: "Lampe de table lin", sku: "LUM-TBL-003", supplier: "Lisa", price: 21.5, delay: "8-12 j", whatsapp: "+86 139 0044 5566", reliability: 87, status: "Disponible" },
+  { productName: "Applique murale arc", sku: "LUM-APP-009", supplier: "Chen", price: 24.0, delay: "8-12 j", whatsapp: "+86 138 0011 2233", reliability: 92, status: "Disponible" },
   { productName: "Suspension rotin naturel", sku: "LUM-SUS-021", supplier: "Supplier Pro", price: 31.2, delay: "9-13 j", whatsapp: "+86 135 0022 3344", reliability: 96, status: "Rupture" },
   { productName: "Plafonnier LED rond", sku: "LUM-PLF-018", supplier: "Wang", price: 26.4, delay: "12-15 j", whatsapp: "+86 137 0077 8899", reliability: 84, status: "Disponible" },
-  { productName: "Lampe sur pied trépied", sku: "LUM-FLR-002", supplier: "Lisa", price: 44.9, delay: "8-12 j", whatsapp: "+86 139 0044 5566", reliability: 88, status: "Disponible" },
-  { productName: "Lampe champignon", sku: "LUM-CHV-012", supplier: "Chen", price: 19.8, delay: "8-12 j", whatsapp: "+86 138 0011 2233", reliability: 91, status: "Disponible" },
+  { productName: "Lampe sur pied trépied", sku: "LUM-FLR-002", supplier: "Lisa", price: 44.9, delay: "8-12 j", whatsapp: "+86 139 0044 5566", reliability: 87, status: "Disponible" },
+  { productName: "Lampe champignon", sku: "LUM-CHV-012", supplier: "Chen", price: 19.8, delay: "8-12 j", whatsapp: "+86 138 0011 2233", reliability: 92, status: "Disponible" },
   { productName: "Suspension verre fumé", sku: "LUM-SUS-030", supplier: "Alibaba Agent", price: 29.5, delay: "12-18 j", whatsapp: "+86 131 0099 1122", reliability: 72, status: "À confirmer" },
-  { productName: "Lampe chevet métal", sku: "LUM-CHV-007", supplier: "Chen", price: 16.2, delay: "8-12 j", whatsapp: "+86 138 0011 2233", reliability: 91, status: "Variante à confirmer" },
+  { productName: "Lampe chevet métal", sku: "LUM-CHV-007", supplier: "Chen", price: 16.2, delay: "8-12 j", whatsapp: "+86 138 0011 2233", reliability: 92, status: "Variante à confirmer" },
 ];
 
 // ── Commandes (#1058 → #1072) ────────────────────────────────────────────────
@@ -339,7 +339,7 @@ export const ORDERS: Order[] = [
   { id: "#1059", customer: "Thomas Lefèvre", country: "France", productTitle: "Plafonnier ventilateur noir", variant: "Noir / 52 cm", qty: 1, amount: 89.9, paidAt: "Aujourd'hui 08:50", status: "a-traiter", supplierRecommended: "Chen", supplierPrice: 41.8, delay: "12-15 j", confidence: 91 },
   { id: "#1060", customer: "Inès Bernard", country: "Belgique", productTitle: "Suspension verre ambré", variant: "Doré", qty: 1, amount: 64.9, paidAt: "Aujourd'hui 09:02", status: "pret", supplierRecommended: "Lisa", supplierPrice: 27.1, delay: "6-10 j", confidence: 87 },
   { id: "#1061", customer: "Lucas Moreau", country: "France", productTitle: "Lampe chevet métal", variant: "Noir (?)", qty: 1, amount: 34.9, paidAt: "Aujourd'hui 09:05", status: "bloque", supplierRecommended: null, supplierPrice: null, delay: null, confidence: 62, note: "Variante produit incertaine : l'image ne correspond pas clairement à la version commandée." },
-  { id: "#1062", customer: "Sarah Petit", country: "France", productTitle: "Lustre laiton 6 branches", variant: "Laiton", qty: 1, amount: 159.9, paidAt: "Aujourd'hui 09:09", status: "a-traiter", supplierRecommended: "Wang", supplierPrice: 78.0, delay: "12-15 j", confidence: 89 },
+  { id: "#1062", customer: "Sarah Petit", country: "France", productTitle: "Lustre laiton 6 branches", variant: "Laiton", qty: 1, amount: 159.9, paidAt: "Aujourd'hui 09:09", status: "bloque", supplierRecommended: "Wang", supplierPrice: 92.0, delay: "12-15 j", confidence: 71, note: "Prix fournisseur en hausse de 18 % (78,00 € → 92,00 €). Marge estimée 42 %, sous le seuil de 45 % : l'Agent Prix exige une validation avant commande." },
   { id: "#1063", customer: "Hugo Garnier", country: "Suisse", productTitle: "Lampe de table lin", variant: "Beige", qty: 2, amount: 99.8, paidAt: "Aujourd'hui 09:11", status: "a-traiter", supplierRecommended: "Lisa", supplierPrice: 21.5, delay: "8-12 j", confidence: 92 },
   { id: "#1064", customer: "Léa Dubois", country: "France", productTitle: "Applique murale arc", variant: "Noir mat", qty: 1, amount: 54.9, paidAt: "Aujourd'hui 09:14", status: "a-traiter", supplierRecommended: "Chen", supplierPrice: 24.0, delay: "8-12 j", confidence: 90 },
   { id: "#1065", customer: "Nathan Faure", country: "France", productTitle: "Suspension rotin naturel", variant: "Naturel", qty: 1, amount: 74.9, paidAt: "Aujourd'hui 09:18", status: "bloque", supplierRecommended: null, supplierPrice: null, delay: null, confidence: 58, note: "Variante par défaut en rupture chez Supplier Pro. Réactivation ou fournisseur alternatif requis." },
@@ -361,8 +361,8 @@ export const SUPPLIER_MATCHES: SupplierMatch[] = [
     recommended: "Chen",
     reason: "Chen conserve une marge estimée de 53 % contre 49 % chez Lisa. Recommandé sauf urgence client.",
     options: [
-      { supplier: "Chen", price: 41.8, delay: "12-15 j", margin: 53, reliability: 91 },
-      { supplier: "Lisa", price: 44.2, delay: "8-12 j", margin: 49, reliability: 88 },
+      { supplier: "Chen", price: 41.8, delay: "12-15 j", margin: 53, reliability: 92 },
+      { supplier: "Lisa", price: 44.2, delay: "8-12 j", margin: 49, reliability: 87 },
     ],
   },
   {
@@ -371,7 +371,18 @@ export const SUPPLIER_MATCHES: SupplierMatch[] = [
     confidence: 62,
     recommended: null,
     reason: "Deux variantes possibles (Noir mat / Noir brillant) et image non concluante. Vérification manuelle requise.",
-    options: [{ supplier: "Chen", price: 16.2, delay: "8-12 j", margin: 54, reliability: 91 }],
+    options: [{ supplier: "Chen", price: 16.2, delay: "8-12 j", margin: 54, reliability: 92 }],
+  },
+  {
+    orderId: "#1062",
+    productMatch: "Lustre laiton 6 branches — correspondance confirmée — confiance 95/100",
+    confidence: 71,
+    recommended: null,
+    reason: "Wang annonce 92,00 € contre 78,00 € au dernier achat (+18 %). Marge estimée 42 % < seuil 45 %. Options : négocier, changer de fournisseur ou ajuster le prix — décision humaine requise.",
+    options: [
+      { supplier: "Wang", price: 92.0, delay: "12-15 j", margin: 42, reliability: 84 },
+      { supplier: "Supplier Pro", price: 96.5, delay: "9-13 j", margin: 40, reliability: 96 },
+    ],
   },
 ];
 
@@ -596,6 +607,28 @@ const BASE_APPROVALS: ApprovalAction[] = [
       },
     ],
   },
+  {
+    id: "a-007",
+    title: "Trancher la hausse de prix fournisseur Wang (+18 %)",
+    source: "prix",
+    agentId: "prix",
+    verifiedById: "anti-betise",
+    risk: "eleve",
+    confidence: 71,
+    rollbackAvailable: false,
+    status: "bloque",
+    itemCount: 1,
+    missionId: "run-commandes",
+    missionTitle: "Récap commandes du jour",
+    proofs: [
+      "Wang annonce 92,00 € contre 78,00 € au dernier achat (+18 %)",
+      "Marge estimée : 51 % → 42 %, sous le seuil boutique de 45 %",
+      "Commande #1062 (Lustre laiton, 159,90 €) suspendue en attente",
+      "Alternative disponible : Supplier Pro à 96,50 € (fiabilité 96/100)",
+    ],
+    blockedReason:
+      "Hausse fournisseur supérieure au seuil de 15 % et marge sous les 45 % requis. Décision humaine : négocier avec Wang, changer de fournisseur, ajuster le prix de vente ou ne pas commander.",
+  },
 ];
 
 // Détails enrichis (drawer action) : description, éléments, simulation, logs
@@ -722,6 +755,29 @@ const APPROVAL_DETAILS: Record<string, Partial<ApprovalAction>> = {
       { time: "11:35", agentId: "anti-betise", text: "Aucune modification de prix — validé", kind: "check" },
     ],
   },
+  "a-007": {
+    description:
+      "L'Agent Prix a détecté une hausse de 18 % chez Wang sur le lustre laiton. La marge passe sous le seuil boutique : la commande #1062 est suspendue jusqu'à votre décision.",
+    elements: [
+      { label: "#1062 · Lustre laiton 6 branches", detail: "Wang · 78,00 € → 92,00 € (+18 %)", emoji: "♛", gradient: ["#e8cf94", "#b08a3e"] },
+    ],
+    simulation: {
+      willChange: [
+        { label: "Décision d'achat tranchée", value: "1" },
+        { label: "Ligne Google Sheets annotée", value: "1" },
+      ],
+      wontChange: ["Prix de vente Shopify", "Fiche produit", "Autres commandes Wang", "Stock"],
+      globalRisk: "eleve",
+      rollbackAvailable: false,
+      impact: "Protège 3 points de marge sur les prochains réassorts de lustres.",
+    },
+    logs: [
+      { time: "09:15", agentId: "sheets", text: "Hausse détectée : 78,00 € → 92,00 € (LUM-LST-006)", kind: "check" },
+      { time: "09:15", agentId: "prix", text: "Marge recalculée : 51 % → 42 % (seuil 45 %)", kind: "check" },
+      { time: "09:16", agentId: "fournisseurs", text: "Alternative évaluée : Supplier Pro à 96,50 €", kind: "read" },
+      { time: "09:16", agentId: "anti-betise", text: "Blocage : hausse > 15 % et marge sous seuil", kind: "block" },
+    ],
+  },
 };
 
 export const APPROVALS: ApprovalAction[] = BASE_APPROVALS.map((a) => ({
@@ -743,7 +799,8 @@ export const HISTORY: HistoryEntry[] = [
 export const ACTIVITY: ActivityEntry[] = [
   { id: "ac-1", time: "09:12", agentId: "commandes", text: "a détecté 12 commandes non traitées", type: "info" },
   { id: "ac-2", time: "09:14", agentId: "sheets", text: "a trouvé 3 fournisseurs possibles pour la commande #1059", type: "info" },
-  { id: "ac-3", time: "09:16", agentId: "anti-betise", text: "a bloqué 2 correspondances incertaines (#1061, #1065)", type: "block" },
+  { id: "ac-3", time: "09:15", agentId: "prix", text: "a détecté une hausse fournisseur de 18 % sur #1062 (marge 42 %)", type: "block" },
+  { id: "ac-3b", time: "09:16", agentId: "anti-betise", text: "a bloqué 2 correspondances incertaines (#1061, #1065)", type: "block" },
   { id: "ac-4", time: "09:18", agentId: "seo", text: "a préparé 12 brouillons de meta descriptions", type: "info" },
   { id: "ac-5", time: "09:20", agentId: "seo", text: "rollback sauvegardé pour 12 produits", type: "rollback" },
   { id: "ac-6", time: "09:22", agentId: "whatsapp", text: "a préparé 8 messages fournisseurs prêts à valider", type: "success" },
@@ -796,7 +853,7 @@ export const DAILY_BRIEF: BriefItem[] = [
   { id: "b-3", count: 19, label: "produits au SEO faible", detail: "Meta descriptions manquantes ou titres trop génériques.", tone: "attention", icon: "Search" },
   { id: "b-4", count: 4, label: "fiches à variante ambiguë", detail: "Image et variante commandée ne correspondent pas clairement.", tone: "attention", icon: "Layers" },
   { id: "b-5", count: 3, label: "clients en attente >24 h", detail: "Réponses SAV à préparer en priorité.", tone: "risque", icon: "LifeBuoy" },
-  { id: "b-6", count: 6, label: "actions attendent validation", detail: "Préparées par les agents, rien n'est appliqué sans votre accord.", tone: "neutre", icon: "CheckCircle2" },
+  { id: "b-6", count: 7, label: "actions attendent validation", detail: "Dont 1 hausse de prix fournisseur à trancher. Rien n'est appliqué sans votre accord.", tone: "neutre", icon: "CheckCircle2" },
 ];
 
 // ── Connecteurs ──────────────────────────────────────────────────────────────

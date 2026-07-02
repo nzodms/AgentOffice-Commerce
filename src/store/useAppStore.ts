@@ -2,6 +2,7 @@ import { create } from "zustand";
 import type { ActivityEntry, ApprovalAction, HistoryEntry, MissionRun, ScheduledMission } from "@/lib/types";
 import { ACTIVITY, APPROVALS, HISTORY } from "@/lib/data";
 import { buildRunForTemplate, MISSION_TEMPLATES_BY_ID, SCHEDULED_MISSIONS } from "@/lib/missions";
+import { planForTemplate, routeMission, type MissionPlan } from "@/lib/agents/router";
 
 export type MissionPhase = "idle" | "working" | "done";
 export type MissionVisual = "idle" | "paused" | "working" | "verifying" | "ready";
@@ -17,6 +18,7 @@ export interface Toast {
 interface AppState {
   // ── Mission active ─────────────────────────────────────────────────────────
   run: MissionRun | null;
+  plan: MissionPlan | null;
   phase: MissionPhase;
   progress: number;
   revealed: number;
@@ -85,6 +87,7 @@ const VISUAL_STATUS: Record<MissionVisual, MissionRun["status"]> = {
 
 export const useAppStore = create<AppState>((set, get) => ({
   run: null,
+  plan: null,
   phase: "idle",
   progress: 0,
   revealed: 0,
@@ -92,15 +95,18 @@ export const useAppStore = create<AppState>((set, get) => ({
   blockNotified: false,
 
   launch: ({ templateId, prompt }) => {
-    const base = buildRunForTemplate(templateId ?? "commandes");
+    // Le Skill Engine sélectionne les agents : template explicite ou routage
+    // de l'instruction libre (mock du Chef de Room).
+    const plan = templateId ? planForTemplate(templateId) : routeMission(prompt ?? "");
+    const base = buildRunForTemplate(plan.templateId);
     const run: MissionRun = JSON.parse(JSON.stringify(base));
-    if (templateId && MISSION_TEMPLATES_BY_ID[templateId]) {
-      run.title = MISSION_TEMPLATES_BY_ID[templateId].title;
+    if (MISSION_TEMPLATES_BY_ID[plan.templateId]) {
+      run.title = MISSION_TEMPLATES_BY_ID[plan.templateId].title;
     }
     run.status = "en-cours";
-    set({ run, phase: "working", progress: 7, revealed: 1, paused: false, blockNotified: false });
+    set({ run, plan, phase: "working", progress: 7, revealed: 1, paused: false, blockNotified: false });
     get().pushActivity({ time: "maintenant", agentId: "chef", text: `a lancé la mission « ${run.title} »`, type: "info" });
-    get().pushToast({ title: "Mission lancée", detail: `${run.title} — ${run.agentIds.length} agents mobilisés.`, tone: "info" });
+    get().pushToast({ title: "Mission lancée", detail: `${run.title} — ${plan.selectedAgents.length} agents sélectionnés par le Chef de Room.`, tone: "info" });
   },
 
   tick: () => {
@@ -140,7 +146,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     get().pushToast({ title: next ? "Mission en pause" : "Mission reprise", tone: "info" });
   },
 
-  stop: () => set({ run: null, phase: "idle", progress: 0, revealed: 0, paused: false, blockNotified: false }),
+  stop: () => set({ run: null, plan: null, phase: "idle", progress: 0, revealed: 0, paused: false, blockNotified: false }),
 
   finishNow: () => {
     const { run } = get();
@@ -149,7 +155,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     set({ run: { ...run }, phase: "done", progress: 100, revealed: run.conversation.length, paused: false });
   },
 
-  clearRun: () => set({ run: null, phase: "idle", progress: 0, revealed: 0, paused: false, blockNotified: false }),
+  clearRun: () => set({ run: null, plan: null, phase: "idle", progress: 0, revealed: 0, paused: false, blockNotified: false }),
 
   approvals: APPROVALS.map((a) => ({ ...a })),
   reviewingIds: [],

@@ -96,3 +96,49 @@ export const AUTONOMY_LEVELS: AutonomyLevel[] = [
 
 // V1 : niveau 3 recommandé.
 export const CURRENT_AUTONOMY = 3;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Mémoire boutique machine — réellement consommée par les agents.
+// Le router, les quality checks et l'Agent Anti-Bêtise lisent ces seuils.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export const SHOP_MEMORY = {
+  brandTone: "premium, clair, naturel",
+  language: "fr",
+  forbiddenWords: ["pas cher", "promo choc", "incroyable", "révolutionnaire", "magique"],
+  minimumMargin: 45,
+  minimumConfidenceForAction: 80,
+  maximumSupplierDelayDays: 18,
+  preferredSuppliers: ["Chen", "Lisa"],
+  lockedProducts: ["LUM-SUS-014", "LUM-FLR-002", "LUM-LST-006", "LUM-SUS-021"],
+  priorityCollections: ["Lampes de chevet", "Suspensions"],
+  autonomyLevel: CURRENT_AUTONOMY,
+  forbiddenActionsV1: [
+    "refund",
+    "cancel_order",
+    "delete_product",
+    "publish_theme_change",
+    "send_whatsapp_without_approval",
+    "send_customer_email_without_approval",
+    "mass_edit_without_simulation",
+  ],
+  seoRules: {
+    maxMetaDescriptionLength: 160,
+    noKeywordStuffing: true,
+    doNotInventDimensions: true,
+    doNotInventMaterials: true,
+    requiredTone: "premium",
+  },
+  supplierRules: {
+    blockIfSupplierReliabilityBelow: 75,
+    blockIfPriceIncreaseAbovePercent: 15,
+    preferKnownSupplierWithinPriceDeltaPercent: 8,
+  },
+  savRules: {
+    neverPromiseRefundWithoutApproval: true,
+    escalateAngryCustomers: true,
+    neverInventTracking: true,
+  },
+} as const;
+
+export type ShopMemory = typeof SHOP_MEMORY;

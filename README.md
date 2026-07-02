@@ -41,6 +41,19 @@ C'est un **bureau IA** : vous lancez une mission depuis le Dashboard, et une **�
 - **Missions planifiées** — vraie modale de création (instruction, fréquence, heure, agents, autonomie, validation requise) ; en V1 elles préparent, elles n'appliquent rien.
 - **Système de surfaces hiérarchisé** — cartes primaires (`panel`), secondaires (`surface`) et verre translucide (`glass`) pour les éléments flottants ; ombres douces, typographie renforcée, micro-interactions.
 
+## 🧠 V3 — la couche agents (prête à brancher sur Claude / OpenAI)
+
+Le module `src/lib/agents/` transforme les agents affichés en **vrais spécialistes métier** :
+
+- **`definitions.ts`** — les 20 fiches exécutables (`CommerceAgent`) : mission, **skills typés** (`AgentSkill` avec entrées requises, schéma de sortie, risque, validation), outils autorisés / interdits, données utilisées, règles de décision, quality checks, règles d'escalade, bonne décision vs erreur à éviter, exemple d'output.
+- **`prompts.ts`** — un prompt système interne par agent, assemblé avec la mémoire boutique et le contrat de sortie structuré au branchement modèle.
+- **`router.ts` — le Skill Engine** : `routeMission()` sélectionne les bons agents selon l'instruction libre (SEO ≠ commandes ≠ War Room), `buildPipeline()` pilote les 7 étapes visibles (compréhension → sélection → collecte → analyse → génération → **vérification Anti-Bêtise** → actions prêtes), et `antiBetiseGate()` applique un contrôle **déterministe** à chaque action (confiance ≥ 80, rollback, envoi externe, marge ≥ 45 %, interdits V1) — affiché en clair dans le drawer d'action.
+- **`risk.ts`** — hiérarchie `low / medium / high / critical` avec règles de validation associées.
+- **`mockRuns.ts`** — outputs structurés réalistes (`humanMessage` + preuves + `raw` JSON + confiance + risque) et **scorecards** par agent (fiabilité, actions préparées / bloquées, révisions, risques détectés, dernier fait marquant).
+- **`SHOP_MEMORY`** (`lib/memory.ts`) — la mémoire boutique **machine** (seuils marge / confiance / fournisseurs, produits verrouillés, actions interdites V1) réellement lue par le gate et affichée en JSON dans la page Mémoire.
+
+Côté interface : page **Agents** refaite (fiches complètes + scorecards + drawer spécialiste), **pipeline de mission** dans l'espace de travail, **plan du Chef de Room** dans le panneau mission, panel agent enrichi (compétences, décisions, output JSON, prompt), et le scénario **#1062 — hausse fournisseur Wang +18 %** (marge 42 % < seuil 45 %) qui traverse tout le produit : commande suspendue, message de l'Agent Prix, blocage Anti-Bêtise motivé et action à trancher dans le centre de validation.
+
 ## 🧱 Stack
 
 - **Vite** + **React 18** + **TypeScript** (strict)
